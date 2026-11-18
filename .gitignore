@@ -1,0 +1,8 @@
+.env
+config.json
+*.db
+backups/
+.venv/
+.vkbottle/
+__pycache__/
+=

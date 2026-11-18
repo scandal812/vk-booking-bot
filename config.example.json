@@ -1,0 +1,156 @@
+{
+  "name": "Барбершоп «Бритва»",
+  "address": "г. Москва, ул. Примерная, 1",
+  "phone": "+7 900 000-00-00",
+  "hours": "Пн–Вт 10:00–20:00, Ср–Вс 10:00–21:00",
+  "map_url": "",
+  "operator": "",
+  "privacy_url": "",
+  "notify_peer_id": 0,
+  "owner_id": 0,
+  "notify_mode": "30",
+  "report_time": "21:30",
+  "report_years": true,
+  "report_monthly": true,
+  "admins": [
+    0
+  ],
+  "slot_step_min": 30,
+  "days_ahead": 7,
+  "remind_hours": 24,
+  "remind2_hours": 2,
+  "max_active": 3,
+  "summary_time": "08:00",
+  "utc_offset": 3,
+  "services": [
+    {
+      "id": "cut",
+      "name": "Мужская стрижка",
+      "price": 1500,
+      "minutes": 60
+    },
+    {
+      "id": "clip",
+      "name": "Стрижка машинкой",
+      "price": 900,
+      "minutes": 30
+    },
+    {
+      "id": "beard",
+      "name": "Оформление бороды",
+      "price": 800,
+      "minutes": 30
+    },
+    {
+      "id": "combo",
+      "name": "Стрижка + борода",
+      "price": 2100,
+      "minutes": 90
+    },
+    {
+      "id": "kids",
+      "name": "Детская стрижка",
+      "price": 1000,
+      "minutes": 45
+    },
+    {
+      "id": "shave",
+      "name": "Королевское бритьё",
+      "price": 1200,
+      "minutes": 45
+    },
+    {
+      "id": "camo",
+      "name": "Камуфляж седины",
+      "price": 2700,
+      "minutes": 20
+    },
+    {
+      "id": "s1",
+      "name": "Покраска: до плеч",
+      "price": 3000,
+      "minutes": 60
+    },
+    {
+      "id": "s2",
+      "name": "Покраска: до лопаток",
+      "price": 4000,
+      "minutes": 120
+    },
+    {
+      "id": "s3",
+      "name": "Покраска: ниже лопаток",
+      "price": 5000,
+      "minutes": 180
+    }
+  ],
+  "masters": [
+    {
+      "id": "artem",
+      "name": "Артём",
+      "days": [
+        "пн",
+        "вт",
+        "ср",
+        "чт",
+        "пт"
+      ],
+      "from": "10:00",
+      "to": "20:00",
+      "services": [
+        "beard",
+        "combo",
+        "kids",
+        "shave",
+        "camo",
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "maxim",
+      "name": "Максим",
+      "days": [
+        "ср",
+        "чт",
+        "пт",
+        "сб",
+        "вс"
+      ],
+      "from": "11:00",
+      "to": "21:00",
+      "services": [
+        "combo",
+        "kids",
+        "shave",
+        "camo",
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "denis",
+      "name": "Денис",
+      "days": [
+        "пн",
+        "ср",
+        "пт",
+        "сб"
+      ],
+      "from": "10:00",
+      "to": "19:00"
+    },
+    {
+      "id": "oleg",
+      "name": "Олег",
+      "days": [
+        "сб",
+        "вс"
+      ],
+      "from": "10:00",
+      "to": "14:00"
+    }
+  ]
+}
