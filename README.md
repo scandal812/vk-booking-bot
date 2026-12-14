@@ -29,9 +29,10 @@ copy config.example.json config.json   # впишите свои данные и
 python vk_bot.py
 ```
 
-Тесты: `python -m pytest test_booking.py`
+Тесты: `python test_booking.py` и `python test_vk_bot.py` (второму нужен файл `.env`)
 
 ## Конфигурация
 
 - `.env` — `VK_TOKEN` (ключ сообщества, в репозиторий не попадает)
-- `config.json` — данные заведения, услуги, мастера, расписание уведомлений. Пример: `config.example.json`
+- `config.json` — данные заведения, услуги, мастера, расписание уведомлений. Пример: `config.example.json`.
+  `owner_id` — VK id владельца: ему приходит отчёт с выручкой, убрать его из администраторов нельзя

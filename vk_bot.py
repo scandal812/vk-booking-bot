@@ -347,7 +347,18 @@ async def flush_changes():
 
 def owner_id():
     """Владелец — получает Excel-отчёт в личку (мастерам-админам выручку не показываем)."""
-    return C.get("owner_id") or (C["admins"][0] if C["admins"] else None)
+    return C.get("owner_id") or None
+
+
+def pin_owner():
+    """Владелец не указан — при запуске закрепляем первого админа. Вычислять его из списка на ходу нельзя:
+    список меняют сами админы, и следующий в нём получил бы отчёты с выручкой."""
+    if C.get("owner_id"):
+        return
+    if not any(C["admins"][:1]):
+        raise SystemExit("В config.json укажите owner_id — VK id владельца (число).")
+    C["owner_id"] = C["admins"][0]
+    core.save_config()
 
 
 async def upload_doc(peer, name, data):
@@ -853,6 +864,10 @@ async def handle(c, p):
         pending.pop(c.from_id, None)  # нажал другую кнопку — ручную запись бросил
     if a in ("menu", "adm"):
         names.pop(c.from_id, None)
+    # перенос: номер записи приходит из кнопки — чужую не показываем ни на одном шаге
+    if p.get("mv") and not own({"id": p["mv"], "st": p.get("st")}, uid):
+        await say(c, "Эту запись уже не перенести: её нет или время прошло.", menu_kb(c))
+        return
 
     if a == "menu":
         nearest = core.user_bookings(db, uid)[:1]
@@ -1505,10 +1520,11 @@ async def handle(c, p):
             users = {u.id: f"{u.first_name} {u.last_name}" for u in await bot.api.users.get(user_ids=C["admins"])}
         except Exception:
             users = {}
-        lines = "\n".join(f"• {users.get(i, i)}" + (" (это вы)" if i == c.from_id else "") for i in C["admins"])
-        # единственного админа убрать нельзя — и кнопку не показываем, чтобы не жали впустую
+        lines = "\n".join(f"• {users.get(i, i)}" + (" — владелец" if i == owner_id() else "")
+                          + (" (это вы)" if i == c.from_id else "") for i in C["admins"])
+        # единственного админа и владельца убрать нельзя — и кнопку не показываем, чтобы не жали впустую
         btns = [(f"❌ {str(users.get(i, i))[:30]}", {"a": "adm_adel", "uid": i}) for i in C["admins"]
-                if len(C["admins"]) > 1]
+                if len(C["admins"]) > 1 and i != owner_id()]
         hint = "\n\n❌ — убрать администратора." if btns else ""
         await say(c, f"{note}👥 Администраторы — видят админку и могут всё менять:\n{lines}{hint}",
                   paged(btns, p, pg, extra=[[("➕ Добавить", {"a": "adm_ask_in", "in": "adm_add"})]],
@@ -1517,6 +1533,8 @@ async def handle(c, p):
     elif a == "adm_adel":
         if p.get("uid") not in C["admins"]:
             await handle(c, {"a": "adm_admins"})
+        elif p["uid"] == owner_id():
+            await handle(c, {"a": "adm_admins", "note": "⚠️ Владельца убрать нельзя.\n\n"})
         elif len(C["admins"]) == 1:
             await handle(c, {"a": "adm_admins", "note": "⚠️ Это последний администратор — без него админкой никто не управляет.\n\n"})
         elif not p.get("sure"):
@@ -1723,5 +1741,6 @@ async def tick():
 
 
 if __name__ == "__main__":
+    pin_owner()
     print("Бот запущен. Остановить: Ctrl+C")
     bot.run()

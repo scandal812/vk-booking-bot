@@ -177,6 +177,12 @@ def build(db, now=None):
         ws.delete_cols(6)  # «Отмены» по мастеру/услуге не храним — колонку убираем, чтобы не врать нулями
         autofit(ws)  # колонки сдвинулись — ширины заново
 
+    for ws in wb:  # формул в отчёте нет: имя или услуга, начинающиеся с «=», должны остаться текстом
+        for row in ws.iter_rows():
+            for cell in row:
+                if cell.data_type == "f":
+                    cell.data_type = "s"
+
     out = BytesIO()
     wb.save(out)
     return out.getvalue()
